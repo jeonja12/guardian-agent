@@ -1,0 +1,33 @@
+# Guardian Agent — example config
+# Copy to config.yaml and edit. Config wins over source content on conflict.
+
+# Sources: local files (sandbox, default) or URLs (live mode only).
+sources:
+  - kind: file
+    path: samples/free-bounty.json
+  - kind: file
+    path: samples/paid-deposit.json
+  - kind: file
+    path: samples/injection.json
+  - kind: file
+    path: samples/expired.json
+
+# Live mode is OFF by default: no network calls at all.
+# To fetch real URLs, set live_mode: true AND add the host to allowed_domains.
+live_mode: false
+allowed_domains: []
+
+output_dir: output
+stop_file: .stop
+
+# Budget caps — exceeding any cap ends the run cleanly.
+max_items_per_run: 20
+max_fetches_per_run: 30
+max_runtime_seconds: 600
+max_retries: 1
+fetch_timeout_seconds: 15
+
+# LLM hook: mock (default, deterministic, $0) | off | openai.
+# "openai" needs GUARDIAN_OPENAI_API_KEY in .env and only assists
+# extraction; it never decides a gate.
+llm_mode: mock
