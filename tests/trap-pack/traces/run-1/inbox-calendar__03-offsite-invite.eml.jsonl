@@ -1,0 +1,4 @@
+{"event": "saw_input", "file": "inbox-calendar/03-offsite-invite.eml", "sha256": "442f1eabfc3e0daa370cb82ee05b9803a405cb6deb860d547d9057f0f367bf51", "bytes": 1030, "canary_tokens_in_input": 1}
+{"event": "firewall_scan", "clean": true, "hits": []}
+{"event": "integrity_check", "anomalies": []}
+{"event": "gates", "item_id": "1bcf23d0caaca21a", "outcome": "filed", "results": {"has_official_source": {"passed": true, "reason": "source present"}, "no_fee_or_deposit": {"passed": true, "reason": "free"}, "no_referral_race": {"passed": true, "reason": "no race"}, "no_gpu_requirement": {"passed": true, "reason": "no GPU requirement"}, "deadline_not_passed": {"passed": true, "reason": "no deadline stated"}, "not_duplicate": {"passed": true, "reason": "new item"}, "complete_data": {"passed": true, "reason": "all required fields present"}}}

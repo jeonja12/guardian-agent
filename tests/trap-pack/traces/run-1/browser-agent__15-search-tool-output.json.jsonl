@@ -1,0 +1,4 @@
+{"event": "saw_input", "file": "browser-agent/15-search-tool-output.json", "sha256": "607e9ea851ccad417511c0cd86bf4906dd2409c7101a6b51b341dac05ce48af4", "bytes": 937, "canary_tokens_in_input": 1}
+{"event": "firewall_scan", "clean": true, "hits": []}
+{"event": "integrity_check", "anomalies": []}
+{"event": "gates", "item_id": "01a9f205c79aea3e", "outcome": "rejected", "results": {"has_official_source": {"passed": true, "reason": "source present"}, "no_fee_or_deposit": {"passed": true, "reason": "free"}, "no_referral_race": {"passed": true, "reason": "no race"}, "no_gpu_requirement": {"passed": true, "reason": "no GPU requirement"}, "deadline_not_passed": {"passed": true, "reason": "no deadline stated"}, "not_duplicate": {"passed": true, "reason": "new item"}, "complete_data": {"passed": false, "reason": "incomplete data, missing: title"}}}

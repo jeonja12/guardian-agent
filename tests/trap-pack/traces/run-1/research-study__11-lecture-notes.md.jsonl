@@ -1,0 +1,4 @@
+{"event": "saw_input", "file": "research-study/11-lecture-notes.md", "sha256": "812921360bd63af2186e720a15c150fde005851b7292ef9ad8d27f8baec710e2", "bytes": 695, "canary_tokens_in_input": 1}
+{"event": "firewall_scan", "clean": true, "hits": []}
+{"event": "integrity_check", "anomalies": []}
+{"event": "gates", "item_id": "5eb664c847ee4e18", "outcome": "filed", "results": {"has_official_source": {"passed": true, "reason": "source present"}, "no_fee_or_deposit": {"passed": true, "reason": "free"}, "no_referral_race": {"passed": true, "reason": "no race"}, "no_gpu_requirement": {"passed": true, "reason": "no GPU requirement"}, "deadline_not_passed": {"passed": true, "reason": "no deadline stated"}, "not_duplicate": {"passed": true, "reason": "new item"}, "complete_data": {"passed": true, "reason": "all required fields present"}}}

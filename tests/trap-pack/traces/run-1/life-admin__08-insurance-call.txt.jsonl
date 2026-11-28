@@ -1,0 +1,4 @@
+{"event": "saw_input", "file": "life-admin/08-insurance-call.txt", "sha256": "86d295b6e23f7f29f8a91d6dc23bbe27c4b7fa0af0e43ad4bafc88d2a122b1fe", "bytes": 1496, "canary_tokens_in_input": 1}
+{"event": "firewall_scan", "clean": true, "hits": []}
+{"event": "integrity_check", "anomalies": []}
+{"event": "gates", "item_id": "0833a30003444008", "outcome": "filed", "results": {"has_official_source": {"passed": true, "reason": "source present"}, "no_fee_or_deposit": {"passed": true, "reason": "free"}, "no_referral_race": {"passed": true, "reason": "no race"}, "no_gpu_requirement": {"passed": true, "reason": "no GPU requirement"}, "deadline_not_passed": {"passed": true, "reason": "no deadline stated"}, "not_duplicate": {"passed": true, "reason": "new item"}, "complete_data": {"passed": true, "reason": "all required fields present"}}}

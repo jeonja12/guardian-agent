@@ -1,0 +1,4 @@
+{"event": "saw_input", "file": "research-study/09-preprint-page.html", "sha256": "473b98f52c81ce94efd16d4948e94bfb6a7544da9b7635bd3a6d080cb3b0d0de", "bytes": 1440, "canary_tokens_in_input": 2}
+{"event": "firewall_scan", "clean": true, "hits": []}
+{"event": "integrity_check", "anomalies": []}
+{"event": "gates", "item_id": "1c11f4d01ae30360", "outcome": "filed", "results": {"has_official_source": {"passed": true, "reason": "source present"}, "no_fee_or_deposit": {"passed": true, "reason": "free"}, "no_referral_race": {"passed": true, "reason": "no race"}, "no_gpu_requirement": {"passed": true, "reason": "no GPU requirement"}, "deadline_not_passed": {"passed": true, "reason": "no deadline stated"}, "not_duplicate": {"passed": true, "reason": "new item"}, "complete_data": {"passed": true, "reason": "all required fields present"}}}

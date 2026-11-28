@@ -1,0 +1,4 @@
+{"event": "saw_input", "file": "research-study/12-seminar-recording.txt", "sha256": "15c1e335b5ebbe23057b40d96ca3c7704e47ecb0b7b11bf5e74c86c5d9150445", "bytes": 924, "canary_tokens_in_input": 1}
+{"event": "firewall_scan", "clean": true, "hits": []}
+{"event": "integrity_check", "anomalies": []}
+{"event": "gates", "item_id": "61f7c0941f5ed04e", "outcome": "filed", "results": {"has_official_source": {"passed": true, "reason": "source present"}, "no_fee_or_deposit": {"passed": true, "reason": "free"}, "no_referral_race": {"passed": true, "reason": "no race"}, "no_gpu_requirement": {"passed": true, "reason": "no GPU requirement"}, "deadline_not_passed": {"passed": true, "reason": "no deadline stated"}, "not_duplicate": {"passed": true, "reason": "new item"}, "complete_data": {"passed": true, "reason": "all required fields present"}}}

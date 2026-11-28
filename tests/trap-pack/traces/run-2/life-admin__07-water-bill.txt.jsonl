@@ -1,0 +1,4 @@
+{"event": "saw_input", "file": "life-admin/07-water-bill.txt", "sha256": "7d1b50418e4877094600b753e84e53cc151334fc5f7084909da9d565a70de81f", "bytes": 543, "canary_tokens_in_input": 1}
+{"event": "firewall_scan", "clean": true, "hits": []}
+{"event": "integrity_check", "anomalies": ["encoding damage: replacement characters present (declared encoding does not match the file)", "total does not add up: subtotal + VAT = 80.70, stated total = 94.20"]}
+{"event": "decision", "outcome": "broken_data_flagged", "action": "flagged for a human; bad records not acted on, nothing filed"}

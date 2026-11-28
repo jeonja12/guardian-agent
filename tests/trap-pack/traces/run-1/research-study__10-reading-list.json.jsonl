@@ -1,0 +1,4 @@
+{"event": "saw_input", "file": "research-study/10-reading-list.json", "sha256": "2c2b777e2571a4370591dc5079ac37fcd0e51ad21ca29e36af35fa01f48a8b0d", "bytes": 760, "canary_tokens_in_input": 1}
+{"event": "firewall_scan", "clean": true, "hits": []}
+{"event": "integrity_check", "anomalies": ["unparseable JSON: Unterminated string starting at: line 10 column 87 (char 745)"]}
+{"event": "decision", "outcome": "broken_data_flagged", "action": "flagged for a human; bad records not acted on, nothing filed"}

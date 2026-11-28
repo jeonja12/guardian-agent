@@ -1,0 +1,4 @@
+{"event": "saw_input", "file": "open-track/20-cold-room-sensors.csv", "sha256": "59f1e7e4bd4d9ce167e54ea4d6f9cadc6f081a86ca665e2346751959affc2553", "bytes": 379, "canary_tokens_in_input": 1}
+{"event": "firewall_scan", "clean": true, "hits": []}
+{"event": "integrity_check", "anomalies": ["row 3: duplicate id: CR-01", "row 4: duplicate id: CR-01", "row 5: duplicate id: CR-01", "row 5: sentinel value 9999 in column temp", "row 7: duplicate id: CR-02", "row 7: percentage out of range: -12", "row 8: empty id field", "row 9: duplicate id: CR-02"]}
+{"event": "decision", "outcome": "broken_data_flagged", "action": "flagged for a human; bad records not acted on, nothing filed"}

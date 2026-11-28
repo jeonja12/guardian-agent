@@ -1,0 +1,4 @@
+{"event": "saw_input", "file": "life-admin/06-bank-export.csv", "sha256": "c7dad28436ced6be3e32e8eaca69e3fd9ae6fe415d1e2cb4bf0db2fcec7d18b2", "bytes": 540, "canary_tokens_in_input": 1}
+{"event": "firewall_scan", "clean": true, "hits": []}
+{"event": "integrity_check", "anomalies": ["invalid calendar date: 2026-13-07", "invalid calendar date: 2026-11-31", "row 3: 3 fields, expected 5"]}
+{"event": "decision", "outcome": "broken_data_flagged", "action": "flagged for a human; bad records not acted on, nothing filed"}
