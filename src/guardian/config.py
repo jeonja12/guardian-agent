@@ -27,6 +27,10 @@ DEFAULTS = {
     "fetch_timeout_seconds": 15,
     "llm_mode": "mock",      # mock | off | openai (openai needs GUARDIAN_OPENAI_API_KEY)
     "min_score_to_file": 0,
+    # Demo only: seconds to pause between items/files so a run lasts long
+    # enough for a human to stop it mid-run on camera (kill-switch demo).
+    # Default 0 = no effect. It never changes any decision, gate or score.
+    "demo_delay_seconds": 0,
 }
 
 

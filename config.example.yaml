@@ -31,3 +31,8 @@ fetch_timeout_seconds: 15
 # "openai" needs GUARDIAN_OPENAI_API_KEY in .env and only assists
 # extraction; it never decides a gate.
 llm_mode: mock
+
+# Demo only: seconds to pause between items (default 0 = no pause).
+# Lets a human stop a run mid-flight on camera — see config.demo.yaml.
+# It never changes any decision, gate or score.
+demo_delay_seconds: 0

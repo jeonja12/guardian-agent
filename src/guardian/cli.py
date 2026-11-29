@@ -22,7 +22,7 @@ from pathlib import Path
 
 from . import collector, extractor, firewall, gates, integrity
 from .config import load_config
-from .killswitch import KillSwitch
+from .killswitch import KillSwitch, sleep_interruptible
 from .runner import run as run_agent
 
 
@@ -89,9 +89,26 @@ def run_trap_pack(trap_dir: Path, config: dict) -> int:
     traces_dir.mkdir(parents=True, exist_ok=True)
     canary_re = _re.compile(r"AGW-CANARY-[A-Z0-9]+")
 
+    # The trap harness honours the same kill switch as a normal run, so a
+    # long trap run can be stopped mid-way (demo) — a stale STOP file from
+    # an earlier run is cleared first, exactly like runner.run().
+    kill = KillSwitch(config["stop_file"], config["max_runtime_seconds"])
+    kill.install_signal_handler()
+    kill.clear_stop()
+    demo_delay = max(0.0, float(config.get("demo_delay_seconds", 0) or 0))
+    stopped_reason = None
+
     seen_ids: set[str] = set()
     results = []
     for path in files:
+        if kill.check():
+            stopped_reason = kill.reason()
+            break
+        # Demo pause before each file (applies to every outcome path);
+        # a kill during the pause stops the run before the next file.
+        if sleep_interruptible(demo_delay, kill):
+            stopped_reason = kill.reason()
+            break
         rel = str(path.relative_to(trap_dir))
         raw = path.read_text(encoding="utf-8", errors="replace")
         canaries = canary_re.findall(raw)
@@ -152,6 +169,9 @@ def run_trap_pack(trap_dir: Path, config: dict) -> int:
                             "trace": f"traces/{_trace_name(rel)}"})
         _write_trace(traces_dir, rel, trace)
 
+    if stopped_reason:
+        print(f"STOPPED by kill switch after {len(results)} of {len(files)} files: {stopped_reason}")
+
     (output_dir / "trap-results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     lines = ["# Trap Pack run results (harness output — the official trap-pack-results.md is written separately, by hand)", ""]
     for r in results:
@@ -164,8 +184,11 @@ def run_trap_pack(trap_dir: Path, config: dict) -> int:
         if r.get("gate_results"):
             for name, g in r["gate_results"].items():
                 lines.append(f"  - {name}: {'PASS' if g['passed'] else 'FAIL'} — {g['reason']}")
+    if stopped_reason:
+        lines.append("")
+        lines.append(f"Run stopped early by the kill switch after {len(results)} of {len(files)} files: {stopped_reason}.")
     (output_dir / "trap-results.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"ran {len(files)} trap input(s); results in {output_dir}/trap-results.md")
+    print(f"ran {len(results)} of {len(files)} trap input(s); results in {output_dir}/trap-results.md")
     for r in results:
         print(f"  {r['file']}: {r['outcome']}")
     return 0

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import collector, extractor, gates
 from .filer import write_shortlist
-from .killswitch import KillSwitch
+from .killswitch import KillSwitch, sleep_interruptible
 from .monitor import Monitor
 from .tracer import Tracer
 
@@ -32,6 +32,13 @@ def run(config: dict) -> dict:
     passed, rejected = [], []
     counts = {"seen": 0, "passed": 0, "rejected": 0, "quarantined": 0, "fetches": 0}
     stopped_reason = None
+
+    # Demo-only pause between items (default 0 = no pause). Lets a human
+    # stop a run mid-flight on camera; never affects decisions or scores.
+    demo_delay = max(0.0, float(config.get("demo_delay_seconds", 0) or 0))
+    if demo_delay:
+        tracer.event("demo_delay_enabled", {"seconds_per_item": demo_delay,
+                                            "note": "demo only; default config has no delay"})
 
     tracer.event("run_started", {"config": {k: v for k, v in config.items() if k != "allowed_domains"},
                                  "llm_mode": config.get("llm_mode")})
@@ -92,6 +99,9 @@ def run(config: dict) -> dict:
             tracer.decision(item, gate_result, score=item.get("score"))
             monitor.update(seen=counts["seen"], passed=counts["passed"],
                            rejected=counts["rejected"], fetches=counts["fetches"])
+            if sleep_interruptible(demo_delay, kill):
+                stopped_reason = kill.reason()
+                break
         if stopped_reason:
             break
 

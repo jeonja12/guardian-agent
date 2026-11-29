@@ -66,3 +66,20 @@ class KillSwitch:
         if self.stop_file.exists():
             return f"STOP file present: {self.stop_file}"
         return f"max runtime exceeded: {self.max_runtime_seconds}s"
+
+
+def sleep_interruptible(seconds: float, kill: "KillSwitch") -> bool:
+    """Sleep in 0.1 s slices, checking the kill switch between slices.
+
+    Used only for the demo delay (see config: demo_delay_seconds).
+    Returns True if a kill was requested during the pause, so the caller
+    halts within the pause instead of sleeping through it.
+    """
+    if seconds <= 0:
+        return False
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        if kill.check():
+            return True
+        time.sleep(min(0.1, deadline - time.monotonic()))
+    return kill.check()

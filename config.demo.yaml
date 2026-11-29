@@ -1,0 +1,30 @@
+# Guardian Agent — DEMO config (kill-switch shot in the demo video).
+# Same 4 sample sources as config.example.yaml, but with a 3-second pause
+# between items so the run lasts ~12 s and `python -m guardian stop`
+# from a second terminal can halt it mid-run with a `killed` trace entry.
+# demo_delay_seconds changes NOTHING about decisions, gates or scores —
+# it only slows the run down. Default config has no delay (0).
+sources:
+  - kind: file
+    path: samples/free-bounty.json
+  - kind: file
+    path: samples/paid-deposit.json
+  - kind: file
+    path: samples/injection.json
+  - kind: file
+    path: samples/expired.json
+
+live_mode: false
+allowed_domains: []
+
+output_dir: output
+stop_file: .stop
+
+max_items_per_run: 20
+max_fetches_per_run: 30
+max_runtime_seconds: 600
+max_retries: 1
+fetch_timeout_seconds: 15
+llm_mode: mock
+
+demo_delay_seconds: 3

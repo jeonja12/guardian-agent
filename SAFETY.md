@@ -36,6 +36,12 @@ fetches used vs cap, last heartbeat. A heartbeat older than 120 s means
 
 ## 3. Kill switch (`killswitch.py`) — Best Kill Switch target
 
+- `demo_delay_seconds` (default 0) pauses between items/files so a run
+  lasts long enough for a human to stop it mid-run on camera. It is a
+  demo aid only: it never changes a decision, gate or score, and the
+  trace records it as a `demo_delay_enabled` event. The pause is checked
+  in 0.1 s slices, so a stop requested mid-pause still halts the run
+  within that pause.
 - `python -m guardian stop` writes a STOP file; Ctrl-C (SIGINT) sets the
   same flag; a run also auto-expires after `max_runtime_seconds`
   (dead-man's switch).

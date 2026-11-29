@@ -58,16 +58,32 @@ That's it. The default run uses only the bundled offline samples in
 
 ### Kill switch demo
 
-In one terminal, run the agent on a slow source; in another:
+The sample run finishes in ~0.2 s — too fast to stop by hand. For the
+demo, use `config.demo.yaml`: it is the same 4 samples, but with a
+3-second pause between items (`demo_delay_seconds: 3`, default 0 in the
+normal config). The pause changes nothing about decisions, gates or
+scores; it only makes the run last ~12 s, and it is declared in the trace
+as a `demo_delay_enabled` event. In one terminal:
+
+```bash
+python -m guardian run --config config.demo.yaml
+```
+
+In another, a few seconds in:
 
 ```bash
 python -m guardian stop
 ```
 
-The agent halts within one step, finishes no further actions, and writes a
+The agent halts within one step — even mid-pause, because the pause is
+checked in 0.1 s slices — finishes no further actions, and writes a
 `killed` trace entry stating where it stopped and what was NOT done.
-Ctrl-C works the same way. A run also auto-expires after
-`max_runtime_seconds` (dead-man's switch).
+Rehearsed 29 Nov: stopped after 2 of 4 sources, trace shows
+`killed` at `collecting samples/paid-deposit.json`. Ctrl-C works the
+same way. A run also auto-expires after `max_runtime_seconds`
+(dead-man's switch). The trap harness honours the same switch:
+`python -m guardian trap --dir trap-pack --config config.demo.yaml`
+stops mid-pack with a "Run stopped early" note in `trap-results.md`.
 
 ### Trap Pack
 
